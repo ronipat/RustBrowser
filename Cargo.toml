@@ -1,0 +1,59 @@
+[package]
+name = "rust-browser"
+version = "0.1.0"
+edition = "2024"
+description = "RustBrowser — Lightweight Windows browser in Rust powered by GPUI, WebView2, adblock-rust, and an n8n.io-inspired UI"
+
+[[bin]]
+name = "RustBrowser"
+path = "src/main.rs"
+
+[dependencies]
+adblock = { version = "0.13", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+directories = "6"
+dpi = "0.1"
+flate2 = "1.1"
+getrandom = "0.2"
+gpui = { version = "0.2.2", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+keyring = "4.2"
+open = "5"
+raw-window-handle = "0.6"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls", "gzip", "deflate"] }
+rfd = "0.15"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+smallvec = "1"
+unicode-segmentation = "1"
+url = "2"
+webview2-com = "0.39"
+wry = { version = "0.57", features = ["devtools"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.62"
+
+[patch.crates-io]
+webview2-com-sys = { path = "vendor/webview2-com-sys" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

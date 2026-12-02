@@ -1,0 +1,11 @@
+/target/
+**/*.rs.bk
+*.pdb
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.rbpart
+.env
+.DS_Store
+Thumbs.db
